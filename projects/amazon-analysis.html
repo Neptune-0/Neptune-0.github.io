@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Amazon Product Analysis case study by Neptune-0.">
+    <title>Amazon Product Analysis | Neptune-0</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.7;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 18px 8%;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        nav a {
+            color: #475569;
+            margin-left: 18px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 65px 24px;
+        }
+
+        .eyebrow {
+            color: #2563eb;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.3rem);
+            line-height: 1.2;
+            margin: 14px 0;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: #475569;
+            margin-bottom: 14px;
+        }
+
+        section {
+            margin-top: 58px;
+        }
+
+        .hero-description {
+            max-width: 760px;
+            font-size: 1.1rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 22px;
+        }
+
+        .tags span {
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 5px 11px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .metric {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 1.7rem;
+            color: #0f172a;
+        }
+
+        .metric span {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 24px;
+            margin-top: 18px;
+        }
+
+        .panel ul {
+            padding-left: 22px;
+            color: #475569;
+        }
+
+        .panel li {
+            margin-bottom: 8px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .note {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px 18px;
+            border-radius: 5px;
+            margin-top: 18px;
+        }
+
+        .note p {
+            margin: 0;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            border-radius: 5px;
+            padding: 4px 9px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            main {
+                padding-top: 45px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .metrics {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 0 14px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a class="logo" href="/">Neptune-0</a>
+        <div>
+            <a href="/">Home</a>
+            <a href="#analysis">Analysis</a>
+            <a href="#validation">Validation</a>
+            <a href="https://github.com/Neptune-0">GitHub</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <section style="margin-top: 0;">
+        <div class="eyebrow">Data Analytics · Case Study</div>
+
+        <h1>Amazon Product Analysis</h1>
+
+        <p class="hero-description">
+            An end-to-end analysis of Amazon product data, examining
+            product pricing, discounts, ratings, review sentiment,
+            and the reliability of automated sentiment classification.
+        </p>
+
+        <div class="tags">
+            <span>Python</span>
+            <span>SQL</span>
+            <span>Data Cleaning</span>
+            <span>EDA</span>
+            <span>Sentiment Analysis</span>
+            <span>Manual Validation</span>
+            <span>Power BI</span>
+        </div>
+
+        <div class="metrics">
+            <div class="metric">
+                <strong>1,465</strong>
+                <span>Original records</span>
+            </div>
+            <div class="metric">
+                <strong>1,351</strong>
+                <span>Unique products</span>
+            </div>
+            <div class="metric">
+                <strong>100</strong>
+                <span>Manual validation records</span>
+            </div>
+            <div class="metric">
+                <strong>74%</strong>
+                <span>Validation agreement</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>01. Project Overview</h2>
+
+        <p>
+            The objective was to transform a raw product dataset into
+            structured information that could support product-level
+            analysis and business intelligence reporting.
+        </p>
+
+        <div class="panel">
+            <h3>Key objectives</h3>
+            <ul>
+                <li>Inspect and clean the original product dataset.</li>
+                <li>Explore product pricing, discounts, and ratings.</li>
+                <li>Analyze review text using sentiment analysis.</li>
+                <li>Aggregate sentiment results at product level.</li>
+                <li>Compare automated sentiment classifications against manual reviews.</li>
+                <li>Prepare structured datasets for dashboard development.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>02. Dataset and Preparation</h2>
+
+        <p>
+            The original dataset contained 1,465 records and 16 columns.
+            These included product identifiers, product names,
+            categories, prices, discounts, ratings, review information,
+            and product links.
+        </p>
+
+        <div class="panel">
+            <h3>Data quality observations</h3>
+            <ul>
+                <li>All columns were initially imported as text.</li>
+                <li>Two missing rating-count values were identified.</li>
+                <li>One invalid rating value was identified.</li>
+                <li>No exact duplicate rows were found.</li>
+                <li>Repeated product IDs were retained for product-level aggregation rather than automatically treated as errors.</li>
+            </ul>
+        </div>
+
+        <p>
+            The cleaned analytical dataset contains one aggregated
+            record per unique product. Unnecessary reviewer identifiers
+            and customer-related fields were excluded from the
+            dashboard-oriented product dataset.
+        </p>
+    </section>
+
+    <section id="analysis">
+        <h2>03. Exploratory Data Analysis</h2>
+
+        <p>
+            The analysis examined product distribution, pricing,
+            discounts, and customer ratings.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Unique products</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Electronics</td>
+                        <td>490</td>
+                    </tr>
+                    <tr>
+                        <td>Home &amp; Kitchen</td>
+                        <td>448</td>
+                    </tr>
+                    <tr>
+                        <td>Computers &amp; Accessories</td>
+                        <td>375</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <h3>Pricing and rating observations</h3>
+            <ul>
+                <li>Mean listed discount: 46.68%.</li>
+                <li>Median listed discount: 49%.</li>
+                <li>Average product rating: approximately 4.09 out of 5.</li>
+                <li>Approximately 74.8% of products had ratings of at least 4.0.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>04. Sentiment Analysis</h2>
+
+        <p>
+            Review titles and review-content snippets were combined
+            and analyzed using TextBlob's PatternAnalyzer.
+            Polarity and subjectivity were calculated for each source
+            record and then aggregated by product ID using median values.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product sentiment</th>
+                        <th>Products</th>
+                        <th>Share</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Positive</td>
+                        <td>1,315</td>
+                        <td>97.34%</td>
+                    </tr>
+                    <tr>
+                        <td>Neutral</td>
+                        <td>24</td>
+                        <td>1.78%</td>
+                    </tr>
+                    <tr>
+                        <td>Negative</td>
+                        <td>12</td>
+                        <td>0.89%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <h3>Sentiment classification method</h3>
+            <ul>
+                <li>Negative: polarity below -0.05.</li>
+                <li>Neutral: polarity from -0.05 to +0.05.</li>
+                <li>Positive: polarity above +0.05.</li>
+            </ul>
+            <p>
+                Mean polarity was 0.2793, while mean subjectivity
+                was 0.5356.
+            </p>
+            <p>
+                The correlation between aggregated polarity and
+                product rating was approximately 0.229, indicating
+                a weak positive association rather than a causal relationship.
+            </p>
+        </div>
+    </section>
+
+    <section id="validation">
+        <h2>05. Manual Validation</h2>
+
+        <p>
+            A 100-record validation sample was manually reviewed
+            and compared with the automated TextBlob sentiment labels.
+            This provided a diagnostic assessment of how the automated
+            classifications aligned with human judgments.
+        </p>
+
+        <div class="metrics">
+            <div class="metric">
+                <strong>74%</strong>
+                <span>Raw agreement</span>
+            </div>
+            <div class="metric">
+                <strong>0.513</strong>
+                <span>Cohen's kappa</span>
+            </div>
+            <div class="metric">
+                <strong>0.86</strong>
+                <span>Positive class F1</span>
+            </div>
+            <div class="metric">
+                <strong>0.52</strong>
+                <span>Negative class F1</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Class-level results</h3>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Positive</td>
+                            <td>0.79</td>
+                            <td>0.93</td>
+                            <td>0.86</td>
+                        </tr>
+                        <tr>
+                            <td>Neutral</td>
+                            <td>0.65</td>
+                            <td>0.48</td>
+                            <td>0.55</td>
+                        </tr>
+                        <tr>
+                            <td>Negative</td>
+                            <td>0.58</td>
+                            <td>0.47</td>
+                            <td>0.52</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="note">
+            <p>
+                <strong>Important limitation:</strong>
+                The validation sample was designed as a diagnostic
+                sample and over-represented neutral and negative
+                predictions. Therefore, the 74% agreement is not an
+                unbiased estimate of accuracy across the full dataset.
+                The smaller neutral and negative class samples also
+                limit how confidently their metrics can be generalized.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>06. Limitations and Interpretation</h2>
+
+        <div class="panel">
+            <ul>
+                <li>Review snippets were concatenated and were not individually identifiable reviews.</li>
+                <li>TextBlob is English-centric and may misinterpret sarcasm, context, negation, and domain-specific language.</li>
+                <li>Product-level sentiment is not equivalent to customer satisfaction or a verified satisfaction rate.</li>
+                <li>The dataset did not provide sufficient timestamps for reliable sentiment trend analysis.</li>
+                <li>Manual validation was limited to a 100-record diagnostic sample.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>07. Tools and Technologies</h2>
+
+        <div class="tags">
+            <span>Python</span>
+            <span>Pandas</span>
+            <span>TextBlob</span>
+            <span>Matplotlib</span>
+            <span>SQL</span>
+            <span>Data Cleaning</span>
+            <span>Statistical Analysis</span>
+            <span>Power BI</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>08. Project Deliverables</h2>
+
+        <div class="panel">
+            <h3>Completed analytical work</h3>
+            <ul>
+                <li>Cleaned and aggregated product dataset.</li>
+                <li>Exploratory data analysis and visualizations.</li>
+                <li>Product-level sentiment analysis.</li>
+                <li>Manual validation workbook and validation results.</li>
+                <li>Python scripts and SQL query files.</li>
+                <li>Written case study and validation reports.</li>
+            </ul>
+        </div>
+
+        <div class="panel">
+            <h3>Business intelligence dashboard</h3>
+            <span class="status">In development</span>
+            <p style="margin-top: 12px;">
+                Prepared Power BI datasets, data model guidance,
+                DAX measures, and dashboard design instructions.
+                The native Power BI report is not yet published.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Project Summary</h2>
+
+        <p>
+            This project demonstrates a complete analytical workflow,
+            from raw data inspection and preparation to exploratory
+            analysis, sentiment classification, manual validation,
+            and preparation for business intelligence reporting.
+        </p>
+
+        <p>
+            The validation results also demonstrate why automated
+            text analysis should be interpreted carefully and
+            supported by human review.
+        </p>
+
+        <p><a href="/">← Back to portfolio homepage</a></p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Neptune-0 · Amazon Product Analysis</p>
+</footer>
+
+</body>
+</html>
