@@ -1,132 +1,291 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Neptune-0's data analytics and business intelligence portfolio.">
-    <title>Neptune-0 | Data Analytics Portfolio</title>
+    <meta name="description" content="Neptune-0's portfolio in data analytics, web development, and application development.">
+    <title>Neptune-0 | Technical Portfolio</title>
 
     <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --dark: #172033;
+            --text: #475569;
+            --muted: #64748b;
+            --background: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f8fafc;
-            color: #1e293b;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
             line-height: 1.7;
         }
 
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+        }
+
         header {
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 20px 8%;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         nav {
+            max-width: 1100px;
+            margin: auto;
+            padding: 18px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        nav a {
-            color: #475569;
-            text-decoration: none;
-            margin-left: 20px;
+            gap: 20px;
         }
 
         .logo {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             font-weight: bold;
-            color: #0f172a;
+            color: var(--dark);
         }
 
-        main {
-            max-width: 1050px;
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1100px;
             margin: auto;
-            padding: 80px 24px;
+            padding: 65px 24px;
         }
 
-        .intro {
-            margin-bottom: 70px;
-        }
-
-        .intro h1 {
-            font-size: clamp(2.2rem, 5vw, 3.5rem);
-            line-height: 1.2;
-            margin: 16px 0;
-        }
-
-        .intro p {
-            max-width: 680px;
-            color: #64748b;
-            font-size: 1.1rem;
+        .hero {
+            padding-top: 90px;
+            padding-bottom: 85px;
         }
 
         .eyebrow {
-            color: #2563eb;
+            color: var(--primary);
             font-weight: bold;
-            letter-spacing: 1px;
             text-transform: uppercase;
-            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            font-size: 0.8rem;
         }
 
-        section {
-            margin-bottom: 65px;
+        h1, h2, h3 {
+            color: var(--dark);
+            line-height: 1.25;
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 5vw, 3.6rem);
+            margin: 15px 0;
         }
 
         h2 {
-            font-size: 1.7rem;
-            margin-bottom: 20px;
+            font-size: 2rem;
+            margin-bottom: 18px;
         }
 
-        .project {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 28px;
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
         }
 
-        .project p {
-            color: #64748b;
-            margin: 12px 0;
+        .hero p {
+            max-width: 720px;
+            font-size: 1.1rem;
         }
 
-        .tags span {
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .button {
             display: inline-block;
+            padding: 11px 19px;
+            border-radius: 7px;
+            font-weight: bold;
+            border: 1px solid var(--primary);
+        }
+
+        .button.primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .button.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .button.secondary {
+            color: var(--primary);
+            background: var(--white);
+        }
+
+        .section-intro {
+            max-width: 750px;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 26px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .card p {
+            margin-bottom: 14px;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .tag {
             background: #eff6ff;
             color: #1d4ed8;
             padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 0.85rem;
-            margin: 5px 5px 5px 0;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 14px;
+            margin: 22px 0;
+        }
+
+        .stat {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .note {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 14px 17px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin: 18px 0;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .skill-group {
+            margin-bottom: 20px;
+        }
+
+        .skill-group p {
+            margin-top: 5px;
+        }
+
+        .progress-list {
+            padding-left: 20px;
+        }
+
+        .progress-list li {
+            margin-bottom: 10px;
+        }
+
+        .about-text {
+            max-width: 800px;
         }
 
         footer {
+            background: var(--white);
+            border-top: 1px solid var(--border);
             text-align: center;
-            padding: 30px;
-            color: #64748b;
-            border-top: 1px solid #e2e8f0;
+            padding: 28px 20px;
+            color: var(--muted);
+            font-size: 0.9rem;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 650px) {
             nav {
-                align-items: flex-start;
                 flex-direction: column;
+                align-items: flex-start;
             }
 
-            nav a {
-                margin: 0 15px 0 0;
+            .nav-links {
+                gap: 13px;
             }
 
-            main {
-                padding-top: 55px;
+            .container {
+                padding: 48px 20px;
+            }
+
+            .hero {
+                padding-top: 65px;
             }
         }
     </style>
@@ -136,76 +295,372 @@
 
 <header>
     <nav>
-        <div class="logo">Neptune-0</div>
-        <div>
+        <a class="logo" href="#home">Neptune-0</a>
+
+        <div class="nav-links">
             <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#development">Development</a>
             <a href="#about">About</a>
-            <a href="https://github.com/Neptune-0">GitHub</a>
+            <a href="https://github.com/Neptune-0" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
     </nav>
 </header>
 
 <main>
 
-    <section class="intro">
-        <div class="eyebrow">Data Analytics · Business Intelligence</div>
+    <!-- HERO -->
+    <section class="container hero" id="home">
+        <span class="eyebrow">Technical Portfolio</span>
 
-        <h1>Turning data into useful insights.</h1>
+        <h1>Data, Development, and Practical Problem-Solving.</h1>
 
         <p>
-            Welcome to my portfolio. I'm a Computer Science graduate
-            developing practical skills in data analytics, business
-            intelligence, programming, and data-driven problem-solving.
+            I am a Computer Science graduate developing practical skills
+            in data analytics, business intelligence, web development,
+            and application development. My focus is on building useful
+            projects, exploring technical solutions, and continuously
+            improving my capabilities.
         </p>
+
+        <div class="buttons">
+            <a class="button primary" href="#projects">Explore Projects</a>
+            <a class="button secondary"
+               href="https://github.com/Neptune-0"
+               target="_blank" rel="noopener noreferrer">
+                Visit GitHub
+            </a>
+        </div>
     </section>
 
-    <section id="projects">
+    <!-- FEATURED PROJECTS -->
+    <section class="container" id="projects">
+        <span class="eyebrow">Portfolio</span>
         <h2>Featured Projects</h2>
 
-        <article class="project">
-            <div class="eyebrow">Data Analysis · Case Study</div>
+        <p class="section-intro">
+            Selected projects demonstrating my experience with data,
+            programming, and technical development.
+        </p>
 
-            <h3>Amazon Product Analysis</h3>
+        <div class="grid">
 
-            <p>
-                An end-to-end analysis of Amazon product data,
-                exploring pricing, discounts, ratings, review sentiment,
-                and sentiment classification validation.
-            </p>
+            <!-- AMAZON PROJECT -->
+            <article class="card">
+                <span class="status">Completed Analysis</span>
 
-            <div class="tags">
-                <span>Python</span>
-                <span>SQL</span>
-                <span>EDA</span>
-                <span>Sentiment Analysis</span>
-                <span>Data Validation</span>
-                <span>Power BI</span>
-            </div>
+                <h3>Amazon Product Data Analysis</h3>
 
-            <p>
-                <a href="/projects/amazon-analysis.html">
-                    View full case study →
-                </a>
-            </p>
-        </article>
+                <p>
+                    An end-to-end data analytics case study involving
+                    data cleaning, exploratory data analysis, sentiment
+                    classification, and manual validation.
+                </p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <strong>1,465</strong>
+                        <span>Source Records</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong>1,351</strong>
+                        <span>Unique Products</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong>74%</strong>
+                        <span>Validation Agreement</span>
+                    </div>
+                </div>
+
+                <div class="note">
+                    The 74% agreement comes from a diagnostic sample of
+                    100 manually reviewed records. It is not an unbiased
+                    accuracy estimate for the full dataset.
+                </div>
+
+                <div class="tag-list">
+                    <span class="tag">Python</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Data Cleaning</span>
+                    <span class="tag">EDA</span>
+                    <span class="tag">Sentiment Analysis</span>
+                    <span class="tag">Visualization</span>
+                </div>
+
+                <p style="margin-top: 22px;">
+                    <a href="/projects/amazon-analysis.html">
+                        View Case Study →
+                    </a>
+                </p>
+
+                <p>
+                    <a href="/assets/documents/amazon/amazon_final_portfolio_case_study.pdf"
+                       target="_blank" rel="noopener noreferrer">
+                        Download Main Report →
+                    </a>
+                </p>
+
+                <p>
+                    <a href="/assets/documents/amazon/amazon_sentiment_analysis_report.pdf"
+                       target="_blank" rel="noopener noreferrer">
+                        View Sentiment Analysis Report →
+                    </a>
+                </p>
+            </article>
+
+            <!-- PANPROTO PROJECT -->
+            <article class="card">
+                <span class="status">Work in Progress</span>
+
+                <h3>PanProto Design</h3>
+
+                <p>
+                    An independent design and development initiative
+                    focused on engineering-oriented design, CAD,
+                    3D modeling, and 3D printing.
+                </p>
+
+                <p>
+                    The project is developing its own web presence
+                    and application infrastructure. More information,
+                    capabilities, and project showcases will be
+                    introduced as development progresses.
+                </p>
+
+                <div class="tag-list">
+                    <span class="tag">Web Development</span>
+                    <span class="tag">Application Development</span>
+                    <span class="tag">CAD</span>
+                    <span class="tag">3D Modeling</span>
+                    <span class="tag">3D Printing</span>
+                </div>
+
+                <p style="margin-top: 22px;">
+                    <a href="https://neptune-0.github.io/PanProto/"
+                       target="_blank" rel="noopener noreferrer">
+                        Visit PanProto Website →
+                    </a>
+                </p>
+
+                <p>
+                    <a href="https://github.com/Neptune-0/PanProto"
+                       target="_blank" rel="noopener noreferrer">
+                        View PanProto Repository →
+                    </a>
+                </p>
+
+                <p style="font-size: 0.85rem; color: var(--muted);">
+                    Website link assumes GitHub Pages is enabled for
+                    the PanProto repository.
+                </p>
+            </article>
+
+        </div>
     </section>
 
-    <section id="about">
-        <h2>About</h2>
+    <!-- SKILLS -->
+    <section class="container" id="skills">
+        <span class="eyebrow">Technical Capabilities</span>
+        <h2>Skills & Tools</h2>
 
-        <p>
-            I'm interested in using technology and analytical methods
-            to understand problems, organize information, and develop
-            practical solutions. This portfolio documents my projects,
-            learning, and technical development.
+        <p class="section-intro">
+            My technical skill set is developing across three
+            interconnected areas.
         </p>
+
+        <div class="grid">
+
+            <article class="card">
+                <h3>Data Analytics & Business Intelligence</h3>
+
+                <div class="skill-group">
+                    <strong>Programming & Data Processing</strong>
+                    <p>Python, pandas, data manipulation</p>
+                </div>
+
+                <div class="skill-group">
+                    <strong>Database & Querying</strong>
+                    <p>SQL, relational database fundamentals</p>
+                </div>
+
+                <div class="skill-group">
+                    <strong>Data Analysis</strong>
+                    <p>Data cleaning, EDA, statistical interpretation,
+                    sentiment analysis, manual validation</p>
+                </div>
+
+                <div class="skill-group">
+                    <strong>Visualization & Reporting</strong>
+                    <p>Matplotlib, Power BI development,
+                    analytical reporting</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Web Development</h3>
+
+                <div class="skill-group">
+                    <strong>Frontend</strong>
+                    <p>HTML, CSS, JavaScript, responsive layouts</p>
+                </div>
+
+                <div class="skill-group">
+                    <strong>Website Development</strong>
+                    <p>Website structure, navigation, UI development,
+                    content presentation</p>
+                </div>
+
+                <div class="skill-group">
+                    <strong>Deployment & Version Control</strong>
+                    <p>Git, GitHub, GitHub Pages</p>
+                </div>
+
+                <div class="skill-group">
+                    <strong>Current Work</strong>
+                    <p>Personal portfolio and PanProto website</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Application Development</h3>
+
+                <div class="skill-group">
+                    <strong>Programming</strong>
+                    <p>Python and application logic fundamentals</p>
+                </div>
+
+                <div class="skill-group">
+                    <strong>Database Development</strong>
+                    <p>MySQL, database design, data management</p>
+                </div>
+
+                <div class="skill-group">
+                    <strong>Application Architecture</strong>
+                    <p>Frontend/backend concepts, local data storage,
+                    application workflows</p>
+                </div>
+
+                <div class="skill-group">
+                    <strong>Current Direction</strong>
+                    <p>Android application development and
+                    PanProto infrastructure</p>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="note">
+            Skills listed here represent areas of experience and
+            ongoing development. Technologies and capabilities
+            will be expanded as projects are completed.
+        </div>
+    </section>
+
+    <!-- DEVELOPMENT -->
+    <section class="container" id="development">
+        <span class="eyebrow">Ongoing Work</span>
+        <h2>Development Roadmap</h2>
+
+        <p class="section-intro">
+            Beyond completed case studies, I am working toward
+            developing practical software and engineering projects.
+        </p>
+
+        <div class="grid">
+
+            <article class="card">
+                <span class="status">In Development</span>
+                <h3>Web Development</h3>
+
+                <p>
+                    Building and maintaining websites using
+                    frontend technologies, version control,
+                    and web hosting platforms.
+                </p>
+
+                <ul class="progress-list">
+                    <li>Personal portfolio website</li>
+                    <li>PanProto public-facing website</li>
+                    <li>Responsive website design</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <span class="status">Planning & Development</span>
+                <h3>Application Development</h3>
+
+                <p>
+                    Exploring locally operated applications,
+                    structured databases, and practical
+                    software solutions.
+                </p>
+
+                <ul class="progress-list">
+                    <li>Android development</li>
+                    <li>Database architecture</li>
+                    <li>Frontend/backend integration</li>
+                    <li>Local data management</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <span class="status">Ongoing</span>
+                <h3>Data Analytics & BI</h3>
+
+                <p>
+                    Expanding analytical capabilities through
+                    practical datasets, reporting, and
+                    business intelligence tools.
+                </p>
+
+                <ul class="progress-list">
+                    <li>Amazon analysis case study</li>
+                    <li>Power BI dashboard development</li>
+                    <li>Additional analytical projects</li>
+                </ul>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="container" id="about">
+        <span class="eyebrow">About</span>
+        <h2>About Me</h2>
+
+        <div class="about-text">
+            <p>
+                I am a Computer Science graduate interested in
+                applying technology to practical problems.
+                My interests span data analytics, software
+                development, database systems, and engineering
+                design.
+            </p>
+
+            <p style="margin-top: 15px;">
+                This portfolio documents my learning process,
+                completed projects, and ongoing technical work.
+                My goal is to develop solutions that combine
+                analytical thinking, software, and practical
+                applications.
+            </p>
+        </div>
     </section>
 
 </main>
 
 <footer>
-    <p>© 2026 Neptune-0 · Built with GitHub Pages</p>
+    <p>© 2026 Neptune-0. Built and maintained with GitHub Pages.</p>
+    <p>
+        <a href="https://github.com/Neptune-0"
+           target="_blank" rel="noopener noreferrer">
+            GitHub Profile
+        </a>
+    </p>
 </footer>
 
 </body>
 </html>
+```
